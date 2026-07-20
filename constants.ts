@@ -237,7 +237,7 @@ export const PROPERTIES: Property[] = [
     pricing: {
       standard: [
         { minNights: 1, maxNights: 2, pricePerNight: 15000, caution: 5000 },
-        { minNights: 3, pricePerNight: 13000, caution: 10000 }
+        { minNights: 3, pricePerNight: 15000, caution: 10000 }
       ]
     },
     images: [
@@ -263,7 +263,7 @@ export const PROPERTIES: Property[] = [
     pricing: {
       standard: [
         { minNights: 1, maxNights: 2, pricePerNight: 15000, caution: 5000 },
-        { minNights: 3, pricePerNight: 13000, caution: 10000 }
+        { minNights: 3, pricePerNight: 15000, caution: 10000 }
       ]
     },
     images: [
