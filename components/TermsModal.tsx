@@ -87,8 +87,12 @@ const TermsModal: React.FC<TermsModalProps> = ({ onClose, city = 'YAOUNDE' }) =>
                       </div>
                       <div className="min-w-0">
                         <p className="font-bold text-slate-900">MTN Mobile Money</p>
-                        <p className="text-sm text-slate-600 mt-1 font-bold">YAMEHOME</p>
-                        <p className="text-xs text-slate-500 mt-2 italic">Numéro marchand MTN sera communiqué sous peu.</p>
+                        <p className="text-sm text-slate-600 mt-1">
+                          <span className="font-bold text-slate-800">YAMEHOME</span>
+                          <span className="text-xs text-slate-500 italic"> — numéro marchand MTN sera communiqué sous peu</span>
+                          {' '}ou{' '}
+                          <span className="font-mono font-bold text-slate-900">679 41 41 02</span> — <span className="font-bold text-slate-800">SOLANGE BEKALE</span>
+                        </p>
                       </div>
                     </div>
                   </div>
