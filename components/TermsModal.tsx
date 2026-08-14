@@ -74,7 +74,7 @@ const TermsModal: React.FC<TermsModalProps> = ({ onClose, city = 'YAOUNDE' }) =>
                         <p className="text-sm text-slate-600 mt-1">
                           Code marchand <span className="font-mono font-bold text-slate-900">1002038</span> — <span className="font-bold text-slate-800">YAMEHOME</span>
                           {' '}ou{' '}
-                          <span className="font-mono font-bold text-slate-900">682 24 31 02</span> — <span className="font-bold text-slate-800">SOLANGE BEKALE</span>
+                          <span className="font-mono font-bold text-slate-900">655 13 54 11</span> — <span className="font-bold text-slate-800">SOLANGE BEKALE</span>
                         </p>
                       </div>
                     </div>
