@@ -233,11 +233,11 @@ export const PROPERTIES: Property[] = [
     description: 'Une suite hôtelière de 22m² pensée pour votre bien-être. Lit King Size, coin détente et mini-équipements (frigo, micro-ondes) pour une totale indépendance. Système anti-délestage pour un confort maximal ; réception sur place avec vente de boissons fraîches, jus et bières.',
     location: Location.YAOUNDE,
     type: PropertyType.CHAMBRE,
-    pricePerNight: 15000,
+    pricePerNight: 17000,
     pricing: {
       standard: [
-        { minNights: 1, maxNights: 2, pricePerNight: 15000, caution: 5000 },
-        { minNights: 3, pricePerNight: 15000, caution: 10000 }
+        { minNights: 1, maxNights: 2, pricePerNight: 17000, caution: 5000 },
+        { minNights: 3, pricePerNight: 17000, caution: 10000 }
       ]
     },
     images: [
@@ -259,11 +259,11 @@ export const PROPERTIES: Property[] = [
     description: 'Confort optimal pour cette chambre de 22m² avec lit King Size et douche privative. Idéale pour les courts séjours ou les voyages solo. Désormais équipée du système anti-délestage ; réception sur place avec vente de boissons fraîches, jus et bières.',
     location: Location.YAOUNDE,
     type: PropertyType.CHAMBRE,
-    pricePerNight: 15000,
+    pricePerNight: 17000,
     pricing: {
       standard: [
-        { minNights: 1, maxNights: 2, pricePerNight: 15000, caution: 5000 },
-        { minNights: 3, pricePerNight: 15000, caution: 10000 }
+        { minNights: 1, maxNights: 2, pricePerNight: 17000, caution: 5000 },
+        { minNights: 3, pricePerNight: 17000, caution: 10000 }
       ]
     },
     images: [
