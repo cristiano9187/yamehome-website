@@ -390,37 +390,37 @@ ${campaignSource ? `📣 Source campagne : ${campaignSource}` : ''}`;
           {step === 3 && (
             <div className="space-y-3">
               <DateChip />
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
-                <p className="text-xs text-slate-400 font-bold uppercase tracking-wide mb-4">Vos coordonnées</p>
-                <div className="space-y-3">
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                <p className="text-xs text-slate-700 font-bold uppercase tracking-wide mb-4">Vos coordonnées</p>
+                <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Prénom</label>
+                      <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-2">Prénom</label>
                       <input type="text" value={firstName} onChange={e => setFirstName(e.target.value)}
                         autoComplete="given-name"
-                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-accent outline-none" />
+                        className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-accent focus:border-accent outline-none" />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Nom <span className="text-red-400">*</span></label>
+                      <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-2">Nom <span className="text-red-500">*</span></label>
                       <input type="text" value={lastName} onChange={e => setLastName(e.target.value)}
                         autoComplete="family-name" required
-                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-accent outline-none" />
+                        className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-accent focus:border-accent outline-none" />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Téléphone <span className="text-red-400">*</span></label>
+                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-2">Téléphone <span className="text-red-500">*</span></label>
                     <input type="tel" value={phone} onChange={e => setPhone(e.target.value)}
                       placeholder="+237 …" autoComplete="tel" required
-                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-accent outline-none" />
+                      className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-accent focus:border-accent outline-none" />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">
-                      Email <span className="text-red-400">*</span>
-                      <span className="normal-case font-normal text-slate-400 ml-1">(confirmation envoyée)</span>
+                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-2">
+                      Email <span className="text-red-500">*</span>
+                      <span className="normal-case font-normal text-slate-500 ml-1">(confirmation envoyée)</span>
                     </label>
                     <input type="email" value={email} onChange={e => setEmail(e.target.value)}
                       placeholder="votre@email.com" autoComplete="email" required
-                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-accent outline-none" />
+                      className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-accent focus:border-accent outline-none" />
                   </div>
                   {step3Error && (
                     <div className="text-sm text-red-700 bg-red-50 border border-red-100 rounded-xl px-3 py-2">{step3Error}</div>
