@@ -189,7 +189,7 @@ ${campaignSource ? `📣 Source campagne : ${campaignSource}` : ''}`;
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L19 7" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 ) : n}
               </div>
-              <span className={`text-[9px] font-bold tracking-wide uppercase ${active ? 'text-accent' : done ? 'text-accent/70' : 'text-slate-300'}`}>{label}</span>
+              <span className={`text-[9px] font-bold tracking-wide uppercase ${active ? 'text-accent' : done ? 'text-accent/70' : 'text-slate-500'}`}>{label}</span>
             </div>
             {i < 3 && <div className={`h-px flex-1 mb-3 transition-colors ${done ? 'bg-accent' : 'bg-slate-200'}`} />}
           </React.Fragment>
@@ -240,11 +240,11 @@ ${campaignSource ? `📣 Source campagne : ${campaignSource}` : ''}`;
 
           {/* ═══ ÉTAPE 1 — DATES ═══ */}
           {step === 1 && (
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
+            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
               {/* Sélecteur mode studio — affiché en priorité si disponible */}
               {property.studioPrice && (
                 <div className="mb-5">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-2 flex items-center gap-1">
+                  <p className="text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-2 flex items-center gap-1">
                     <Info size={11} className="text-accent" /> Type de logement
                   </p>
                   <div className="grid grid-cols-2 gap-2">
@@ -298,16 +298,16 @@ ${campaignSource ? `📣 Source campagne : ${campaignSource}` : ''}`;
               </div>
 
               {/* Saisie manuelle */}
-              <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-100">
+              <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-200">
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Arrivée</label>
+                  <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-2">Arrivée</label>
                   <input type="date" value={startDate} onChange={e => setStartDate(e.target.value)}
-                    className="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-accent outline-none font-medium" />
+                    className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-accent focus:border-accent outline-none font-medium" />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Départ</label>
+                  <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-2">Départ</label>
                   <input type="date" value={endDate} onChange={e => setEndDate(e.target.value)}
-                    className="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-accent outline-none font-medium" />
+                    className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-accent focus:border-accent outline-none font-medium" />
                 </div>
               </div>
 
@@ -328,41 +328,41 @@ ${campaignSource ? `📣 Source campagne : ${campaignSource}` : ''}`;
           {step === 2 && (
             <div className="space-y-3">
               <DateChip />
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
-                <p className="text-xs text-slate-400 font-bold uppercase tracking-wide mb-4">Informations optionnelles</p>
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                <p className="text-xs text-slate-700 font-bold uppercase tracking-wide mb-4">Informations optionnelles</p>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
                     <Users size={16} className="text-accent mt-2.5 shrink-0" />
                     <div className="flex-1">
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Nombre de voyageurs</label>
+                      <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-2">Nombre de voyageurs</label>
                       <input type="number" min={1} max={12} value={guestCount} onChange={e => setGuestCount(e.target.value)}
                         placeholder="Ex : 2"
-                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-accent outline-none font-medium" />
+                        className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-accent focus:border-accent outline-none font-medium" />
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <MapPin size={16} className="text-accent mt-2.5 shrink-0" />
                     <div className="flex-1">
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Ville de provenance</label>
+                      <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-2">Ville de provenance</label>
                       <input type="text" value={originCity} onChange={e => setOriginCity(e.target.value)}
                         placeholder="Ex : Douala"
-                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-accent outline-none font-medium" />
+                        className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-accent focus:border-accent outline-none font-medium" />
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Clock size={16} className="text-accent mt-2.5 shrink-0" />
                     <div className="flex-1">
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Heure d'arrivée estimée</label>
+                      <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-2">Heure d'arrivée estimée</label>
                       <input type="time" value={arrivalTime} onChange={e => setArrivalTime(e.target.value)}
-                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-accent outline-none font-medium" />
+                        className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-accent focus:border-accent outline-none font-medium" />
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Briefcase size={16} className="text-accent mt-2.5 shrink-0" />
                     <div className="flex-1">
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Motif du séjour</label>
+                      <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-2">Motif du séjour</label>
                       <select value={tripPurpose} onChange={e => setTripPurpose(e.target.value)}
-                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-accent outline-none font-medium">
+                        className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-accent focus:border-accent outline-none font-medium">
                         <option value="">Sélectionner</option>
                         <option value="Affaires">Affaires</option>
                         <option value="Famille">Famille</option>
@@ -375,10 +375,10 @@ ${campaignSource ? `📣 Source campagne : ${campaignSource}` : ''}`;
                   <div className="flex items-start gap-3">
                     <Star size={16} className="text-accent mt-2.5 shrink-0" />
                     <div className="flex-1">
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Besoin particulier</label>
+                      <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-2">Besoin particulier</label>
                       <input type="text" value={specialNeed} onChange={e => setSpecialNeed(e.target.value)}
                         placeholder="Ex : lit bébé, facture"
-                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-accent outline-none font-medium" />
+                        className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-accent focus:border-accent outline-none font-medium" />
                     </div>
                   </div>
                 </div>
@@ -438,43 +438,43 @@ ${campaignSource ? `📣 Source campagne : ${campaignSource}` : ''}`;
                 <ChevronLeft size={14} /> Retour
               </button>
               {/* Récap séjour */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
                 <div className="flex justify-between items-center mb-3">
-                  <p className="text-xs text-slate-400 font-bold uppercase tracking-wide">Récapitulatif</p>
+                  <p className="text-xs text-slate-700 font-bold uppercase tracking-wide">Récapitulatif</p>
                   <button type="button" onClick={() => setStep(1)} className="text-xs text-accent font-bold hover:underline">Modifier les dates</button>
                 </div>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Logement</span>
+                    <span className="text-slate-600">Logement</span>
                     <span className="font-bold text-slate-800 text-right max-w-[60%]">{property.title}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Arrivée</span>
+                    <span className="text-slate-600">Arrivée</span>
                     <span className="font-bold text-slate-800">{formatDateDisplay(startDate)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Départ</span>
+                    <span className="text-slate-600">Départ</span>
                     <span className="font-bold text-slate-800">{formatDateDisplay(endDate)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Durée</span>
+                    <span className="text-slate-600">Durée</span>
                     <span className="font-bold text-slate-800">{nights} nuit{nights > 1 ? 's' : ''}</span>
                   </div>
                   {guestCount && <div className="flex justify-between">
-                    <span className="text-slate-500">Voyageurs</span>
+                    <span className="text-slate-600">Voyageurs</span>
                     <span className="font-bold text-slate-800">{guestCount}</span>
                   </div>}
                 </div>
-                <div className="mt-3 pt-3 border-t border-slate-100 space-y-1">
-                  <div className="flex justify-between text-xs text-slate-400">
+                <div className="mt-3 pt-3 border-t border-slate-200 space-y-1">
+                  <div className="flex justify-between text-xs text-slate-600">
                     <span>{nights} nuit{nights > 1 ? 's' : ''} × {unitPrice.toLocaleString('fr-FR')} FCFA</span>
                     <span>{(nights * unitPrice).toLocaleString('fr-FR')} FCFA</span>
                   </div>
-                  <div className="flex justify-between text-xs text-slate-400">
+                  <div className="flex justify-between text-xs text-slate-600">
                     <span>Caution remboursable</span>
                     <span>{caution.toLocaleString('fr-FR')} FCFA</span>
                   </div>
-                  <div className="flex justify-between font-bold text-accent mt-1 pt-1 border-t border-dashed border-slate-100">
+                  <div className="flex justify-between font-bold text-accent mt-1 pt-1 border-t border-dashed border-slate-200">
                     <span className="text-slate-800 font-serif">TOTAL</span>
                     <span className="text-lg">{total.toLocaleString('fr-FR')} FCFA</span>
                   </div>
@@ -482,22 +482,22 @@ ${campaignSource ? `📣 Source campagne : ${campaignSource}` : ''}`;
               </div>
 
               {/* Récap client */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
                 <div className="flex justify-between items-center mb-2">
-                  <p className="text-xs text-slate-400 font-bold uppercase tracking-wide">Vos coordonnées</p>
+                  <p className="text-xs text-slate-700 font-bold uppercase tracking-wide">Vos coordonnées</p>
                   <button type="button" onClick={() => setStep(3)} className="text-xs text-accent font-bold hover:underline">Modifier</button>
                 </div>
                 <div className="space-y-1 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Nom</span>
+                    <span className="text-slate-600">Nom</span>
                     <span className="font-bold text-slate-800">{[firstName, lastName].filter(Boolean).join(' ')}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Téléphone</span>
+                    <span className="text-slate-600">Téléphone</span>
                     <span className="font-bold text-slate-800">{phone}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Email</span>
+                    <span className="text-slate-600">Email</span>
                     <span className="font-bold text-slate-800 text-right max-w-[60%] truncate">{email}</span>
                   </div>
                 </div>
