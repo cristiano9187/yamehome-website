@@ -18,5 +18,5 @@ const assert = (c, m) => {
 
 assert(mapBlockedEnd('2026-05-07', '2026-05-07') === '2026-05-08', 'blocked +1 day');
 assert(mapBlockedEnd('2026-05-07', '2026-05-10') === '2026-05-10', 'range unchanged');
-assert(3 * 60 * 1000 === 180000, 'poll 3 min');
+assert(5 * 60 * 1000 === 300000, 'poll 5 min');
 console.log('OK firestoreCalendarService.test');

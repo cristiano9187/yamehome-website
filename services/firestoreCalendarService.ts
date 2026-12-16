@@ -3,7 +3,31 @@ import { db } from "../firebase";
 import { Reservation } from "../types";
 
 /** Poll au lieu de onSnapshot : 1 batch de lectures / intervalle / visiteur, pas de coût à chaque sync admin. */
-const POLL_MS = 3 * 60 * 1000;
+const POLL_MS = 5 * 60 * 1000;
+/** Rechargement de page / retour sur l'onglet : on réutilise la dernière lecture si elle est récente. */
+const CACHE_TTL_MS = 4 * 60 * 1000;
+const CACHE_KEY = "yamehome_public_calendar_v1";
+
+function readCachedReservations(now = Date.now()): Reservation[] | null {
+  try {
+    const raw = sessionStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { at?: number; reservations?: Reservation[] };
+    if (!parsed.at || !Array.isArray(parsed.reservations)) return null;
+    if (now - parsed.at > CACHE_TTL_MS) return null;
+    return parsed.reservations;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedReservations(reservations: Reservation[], now = Date.now()): void {
+  try {
+    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: now, reservations }));
+  } catch {
+    /* quota / mode privé : pas de cache, on continue */
+  }
+}
 
 function mapDocsToReservations(
   docs: { id: string; data: () => Record<string, unknown> }[]
@@ -57,9 +81,17 @@ export const subscribeToReservations = (
 ): (() => void) => {
   let cancelled = false;
 
-  const tick = async () => {
+  const tick = async (force = false) => {
+    if (!force) {
+      const cached = readCachedReservations();
+      if (cached) {
+        if (!cancelled) callback(cached);
+        return;
+      }
+    }
     try {
       const reservations = await fetchPublicCalendarOnce();
+      writeCachedReservations(reservations);
       if (!cancelled) callback(reservations);
     } catch (error) {
       console.error("Erreur Firestore calendrier (poll):", error);
@@ -67,12 +99,21 @@ export const subscribeToReservations = (
     }
   };
 
+  const onVisibility = () => {
+    if (document.visibilityState === "visible") void tick();
+  };
+
   void tick();
-  const timer = window.setInterval(() => void tick(), POLL_MS);
+  const timer = window.setInterval(() => {
+    if (document.visibilityState === "hidden") return;
+    void tick(true);
+  }, POLL_MS);
+  document.addEventListener("visibilitychange", onVisibility);
 
   return () => {
     cancelled = true;
     window.clearInterval(timer);
+    document.removeEventListener("visibilitychange", onVisibility);
   };
 };
 
